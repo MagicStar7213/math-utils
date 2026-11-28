@@ -43,5 +43,5 @@ jobs:
         with:
           name: ${{ runner.os }} Build
           path: |
-            build/*
+            dist/*
           include-hidden-files: true
