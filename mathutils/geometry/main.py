@@ -39,5 +39,6 @@ def main():
                         print(f'{sym}{processed.coordinates}')
                         continue
         if processed is not None:
+            env['vars']['ans'] = processed
             print(pretty(processed))
         raw = input(">> ").strip()

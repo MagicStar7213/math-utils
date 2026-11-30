@@ -18,6 +18,7 @@ def print_result(raw: str, env: dict):
         print(f"ERROR: {e}")
     else:
         if result is not None:
+            env['vars']['ans'] = result
             pprint(result)
     return env
 
