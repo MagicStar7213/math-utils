@@ -1,5 +1,5 @@
 import ast
-import math
+import sympy
 
 
 def are_elements_numbers(lst: list[str]) -> bool:
@@ -24,17 +24,17 @@ OPS = [
     ast.USub
 ]
 ALLOWED_FUNCTIONS = {
-    "sqrt": math.sqrt,
-    "sin": math.sin,
-    "cos": math.cos,
-    "tan": math.tan,
-    "asin": math.asin,
-    "acos": math.acos,
-    "atan": math.atan,
+    "sqrt": sympy.sqrt,
+    "sin": sympy.sin,
+    "cos": sympy.cos,
+    "tan": sympy.tan,
+    "asin": sympy.asin,
+    "acos": sympy.acos,
+    "atan": sympy.atan,
     "max": max,
     "min": min,
-    "deg": math.degrees,
-    "rad": math.radians,
+    "deg": sympy.deg,
+    "rad": sympy.rad,
 }
 
 class SafeEval(ast.NodeTransformer):
