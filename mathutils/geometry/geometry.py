@@ -164,7 +164,7 @@ def process_geometry(raw: str, env: dict) -> tuple[Point3D | Line3D | VPlane | N
             equations = parse_equations(lst, env)
             code = equations if isinstance(equations,str) else construct_string(equations) # type: ignore
         else:
-            code = raw
+            code = raw[:]
             points = list(re.finditer(r"([A-Z]+\([^, ],[^, ](,[^, ])?\))", raw))
             if 0 < len(points) < 2:
                 separated = raw.split("(")
