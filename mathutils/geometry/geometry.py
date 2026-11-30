@@ -156,7 +156,7 @@ def parse_equations(raw: list[str | list] | tuple[str, list[Expr]], env: dict):
 
 SPECIAL_OPS = [('relpos', relpos), ('<', angle), (r'd(?=\()', distance), ('sim', sim)]
 
-def process_geometry(raw: str, env: dict) -> tuple[Point3D | Line3D | VPlane | None, dict]:
+def process_geometry(raw: str, env: dict):
     """Centralizes all user input processing and executing"""
     try:
         if ":" in raw and "=" in raw:
