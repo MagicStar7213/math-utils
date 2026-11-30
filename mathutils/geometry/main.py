@@ -1,6 +1,6 @@
 import regex as re
 from sympy import Equality, Expr, Line3D, Point3D, Symbol, Tuple, pretty
-from .geometry import VPlane, process_geometry, length
+from .geometry import VPlane, process_geometry
 from .vector import Vector
 
 def main():
@@ -21,8 +21,6 @@ def main():
         elif re.match(r"sim \w+,\w+", raw):
             valid_raw = raw.replace('sim ', 'sim(') + ')'
             processed, env = process_geometry(valid_raw, env)
-        elif re.match(r'\|\|[^\|\|]+\|\|', raw):
-            processed, env = length(raw, env)
         else:
             processed, env = process_geometry(raw, env)
             if processed is not None:
