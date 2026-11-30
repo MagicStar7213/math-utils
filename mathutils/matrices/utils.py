@@ -1,6 +1,6 @@
 import warnings
 import regex as re
-from sympy import MutableDenseMatrix, NonSquareMatrixError, factor, nsimplify, parse_expr, srepr
+from sympy import MutableDenseMatrix, parse_expr, srepr
 from sympy.parsing.sympy_parser import T
 from mathutils.utils import parse_special_op
 
@@ -42,25 +42,20 @@ def get_matrix(raw: str) -> Matrix | None:
 
 SPECIAL_OPS = [('adj', Matrix.cofactor_matrix), ('det', Matrix.det), ('tr', Matrix.trace), ('diag', Matrix.diagonalize)]
 
-def parse_matrices(raw: str, env: dict) -> str:
+def parse_matrices(raw: str) -> str:
     parsed = raw
     for op in SPECIAL_OPS:
         for orig, evaluatable in parse_special_op(op[0], parsed):
             matrix = get_matrix(evaluatable)
-            try:
-                code = op[1](matrix)
-            except NonSquareMatrixError:
-                print("ERROR: Given matrix not square, thus ∄ adj A.")
-            else:
-                if code is not None:
-                    parsed = parsed.replace(orig, srepr(factor(nsimplify(code))).replace('MutableDenseMatrix', 'Matrix'))
-    for var in reversed(sorted(env['vars'].keys(), key=len)):
-        for find in re.finditer(var,raw):
-            parsed = parsed.replace(find.group(0), srepr(env["vars"][var]))
+            if matrix is not None:
+                matrix_str = f'Matrix({matrix.shape[0]},{matrix.shape[1]},{matrix.flat()})'
+                func = '.'+op[1].__name__+'()'
+                parsed = parsed.replace(orig, matrix_str+func)
     for matrix_match in re.finditer(MATRIX_PATTERN, raw):
         matrix = get_matrix(matrix_match.group(0))
-        if matrix:
-            parsed = parsed.replace(matrix_match.group(0), srepr(matrix))
+        if matrix is not None:
+            matrix_str = f'Matrix({matrix.shape[0]},{matrix.shape[1]},{matrix.flat()})'
+            parsed = parsed.replace(matrix_match.group(0), matrix_str)
     for zero in re.finditer(ZEROS_PATTERN, raw):
         try:
             dimensions = tuple(map(int,zero.group(1).split('x')))

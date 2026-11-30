@@ -11,7 +11,7 @@ from .utils import Matrix, parse_matrices
 
 
 def print_result(raw: str, env: dict):
-    processed = parse_matrices(raw, env).replace("^","**")
+    processed = parse_matrices(raw).replace("^","**")
     try:
         result, env = safe_eval(processed, env)
     except (ValueError, NameError, TypeError, SyntaxError) as e:
@@ -43,7 +43,7 @@ def matrices():
             parsed = raw.replace('diag ', 'diag(')+')'
             env = print_result(parsed, env)
         elif rg_match:
-            A = parse_matrices(raw.removeprefix(rg_match.group(0)), env)
+            A = parse_matrices(raw.removeprefix(rg_match.group(0)))
             if A:
                 A = del_proportional_lines(del_zero_lines(parse_expr(A)))
                 try:
