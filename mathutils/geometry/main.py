@@ -7,8 +7,14 @@ def main():
     env = {"classes": [Vector, VPlane, Line3D, Point3D], "whitelist": [], "vars": {}}
     raw = input(">> ").strip()
     while raw != 'q':
+        syms_match = re.search(r'syms (\w+( \w+)*)', raw)
         if raw.replace(" ", "") == "":
             processed = ''
+        elif syms_match is not None:
+            vars_list = syms_match.group(1).split(' ')
+            for var in vars_list:
+                env['vars'][var] = Symbol(var)
+            processed = None
         elif re.match(r'relpos \w+,\w+(,\w+)?', raw):
             valid_raw = raw.replace('relpos ', 'relpos(') + ')'
             processed, env = process_geometry(valid_raw, env)

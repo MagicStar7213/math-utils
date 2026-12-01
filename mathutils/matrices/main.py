@@ -27,8 +27,14 @@ def matrices():
     raw = input(">> ").strip()
     rg_match = re.match(r"(rg|rang) ", raw)
     while raw != 'q':
+        syms_match = re.search(r'syms (\w+( \w+)*)', raw)
         if raw == "":
             pass
+        elif syms_match is not None:
+            vars_list = syms_match.group(1).split(' ')
+            for var in vars_list:
+                env['vars'][var] = Symbol(var)
+            parsed = None
         elif raw == "codec":
             Main().app()
         elif raw.startswith('adj '):
