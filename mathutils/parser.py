@@ -95,15 +95,16 @@ class SafeEval(ast.NodeTransformer):
         return node
 
     def visit_Call(self, node):
+        allowed_classes = [cls.__name__ for cls in self.env['classes']]
         if isinstance(node.func, ast.Attribute):
             method = node.func.attr
             if method not in self.env['whitelist']:
                 raise ValueError(f"Method {method} not allowed")
-            if method in self.env['whitelist'] and type(self.visit(node.func.value)) in self.env['classes']:
+            if method in self.env['whitelist'] and (self.visit(node.func.value).id in allowed_classes or self.visit(node.func.value).id in self.env['vars']):
                 node.args = [self.visit(arg) for arg in node.args]
                 return node
             else:
-                raise ValueError(f'{method} cannot be called from {type(self.visit(node.func.value)).__name__}')
+                raise ValueError(f'{method} cannot be called from {self.visit(node.func.value).id}')
 
         elif isinstance(node.func, ast.Name):
             func_name = node.func.id
