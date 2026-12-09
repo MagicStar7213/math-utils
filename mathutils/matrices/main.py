@@ -7,7 +7,7 @@ from mathutils.parser import safe_eval
 from .codec import Main
 from .determinants import del_proportional_lines, del_zero_lines
 from .rank import print_rank, rank
-from .utils import Matrix, parse_matrices
+from .utils import SPECIAL_OPS, Matrix, parse_matrices
 
 
 def print_result(raw: str, env: dict):
@@ -23,7 +23,7 @@ def print_result(raw: str, env: dict):
     return env
 
 def matrices():
-    env = {"classes": [Matrix, Symbol, Mul, Add, Rational, Integer], "vars": {}, "whitelist": [], 'attrs': ['L', 'U']}
+    env = {"classes": [Matrix, Symbol, Mul, Add, Rational, Integer], "vars": {}, "whitelist": [op[1].__name__ for op in SPECIAL_OPS], 'attrs': ['L', 'U']}
     raw = input(">> ").strip()
     while raw != 'q':
         rg_match = re.search(r"(rg|rang) ", raw)
