@@ -22,7 +22,7 @@ class Vector(Matrix):
     def __mul__(self, other):
         if isinstance(other, Matrix):
             if isinstance(other, Vector):
-                return self.dot(other)
+                return self.to_matrix().dot(other)
             else:
                 return self.to_matrix() * other
         else:
@@ -31,7 +31,7 @@ class Vector(Matrix):
     def __rmul__(self, other):
         if isinstance(other, Matrix):
             if isinstance(other, Vector):
-                return self.dot(other)
+                return self.to_matrix().dot(other)
             else:
                 return other * self.to_matrix()
         else:
@@ -41,7 +41,7 @@ class Vector(Matrix):
         if isinstance(other, Vector):
             return self.cross(other)
         elif other == 2:
-            return self.dot(other)
+            return self.to_matrix().dot(self.to_matrix())
         else:
             raise ValueError('That is not a valid exponent for a vector')
 
