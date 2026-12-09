@@ -40,7 +40,7 @@ def get_matrix(raw: str) -> Matrix | None:
                 return None
             return Matrix(*dimensions,elts)
 
-SPECIAL_OPS = [('adj', Matrix.cofactor_matrix), ('det', Matrix.det), ('tr', Matrix.trace), ('diag', Matrix.diagonalize)]
+SPECIAL_OPS = [('adj', Matrix.cofactor_matrix), ('det', Matrix.det), ('tr', Matrix.trace), ('diag', Matrix.diagonalize), ('autoval', Matrix.eigenvals), ('svd', Matrix.singular_value_decomposition), ('singval', Matrix.singular_values)]
 
 def parse_matrices(raw: str) -> str:
     parsed = raw
