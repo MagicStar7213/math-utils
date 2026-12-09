@@ -19,8 +19,23 @@ class Vector(Matrix):
         """Returns the vector's coordinates as a tuple"""
         return tuple(self.flat())
 
-    def __mul__(self, other: 'Vector'):
-        return self.dot(other)
+    def __mul__(self, other):
+        if isinstance(other, Matrix):
+            if isinstance(other, Vector):
+                return self.dot(other)
+            else:
+                return self.to_matrix() * other
+        else:
+            return self.__rmul__(other)
+
+    def __rmul__(self, other):
+        if isinstance(other, Matrix):
+            if isinstance(other, Vector):
+                return self.dot(other)
+            else:
+                return other * self.to_matrix()
+        else:
+            return super().__rmul__(other)
 
     def __pow__(self, other):
         if isinstance(other, Vector):
