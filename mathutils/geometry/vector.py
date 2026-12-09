@@ -22,8 +22,13 @@ class Vector(Matrix):
     def __mul__(self, other: 'Vector'):
         return self.dot(other)
 
-    def __xor__(self, other: 'Vector'):
-        return self.cross(other)
+    def __pow__(self, other):
+        if isinstance(other, Vector):
+            return self.cross(other)
+        elif other == 2:
+            return self.dot(other)
+        else:
+            raise ValueError('That is not a valid exponent for a vector')
 
     def __str__(self) -> str:
         return str(self.components)
