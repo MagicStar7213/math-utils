@@ -46,11 +46,10 @@ def parse_matrices(raw: str) -> str:
     parsed = raw
     for op in SPECIAL_OPS:
         for orig, evaluatable in parse_special_op(op[0], parsed):
-            matrix = get_matrix(evaluatable)
+            matrix = parse_matrices(evaluatable)
             if matrix is not None:
-                matrix_str = f'Matrix({matrix.shape[0]},{matrix.shape[1]},{matrix.flat()})'
                 func = '.'+op[1].__name__+'()'
-                parsed = parsed.replace(orig, matrix_str+func)
+                parsed = parsed.replace(orig, matrix+func)
     for matrix_match in re.finditer(MATRIX_PATTERN, raw):
         matrix = get_matrix(matrix_match.group(0))
         if matrix is not None:
