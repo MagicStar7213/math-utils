@@ -9,10 +9,10 @@ class Vector(Matrix):
     - z (optional): Z coordinate"""
 
     def __new__(cls, *coords):
-        return super().__new__(cls, 1, len(coords), list(coords))
+        return super().__new__(cls, len(coords), 1, list(coords))
 
     def _pretty(self, printer):
-        return printer._print_MatrixBase(self, lparens='(', rparens=')')
+        return printer._print_MatrixBase(self.T, lparens='(', rparens=')')
 
     @property
     def components(self):
