@@ -4,6 +4,6 @@ __pycache__
 *.build/
 build/
 *.dist/
-*.onefile-build/
+uv.lock
 *.exe
-.conda
+*.egg-info
