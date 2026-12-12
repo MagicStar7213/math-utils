@@ -51,7 +51,7 @@ def matrices():
             env = print_result(parsed, env)
         elif rg_match is not None:
             A = parse_matrices(raw.removeprefix(rg_match.group(0)))
-            if A:
+            if A is not None:
                 A = del_proportional_lines(del_zero_lines(parse_expr(A)))
                 try:
                     ranks = rank(A)
