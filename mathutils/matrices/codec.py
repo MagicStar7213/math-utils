@@ -1,5 +1,6 @@
+import regex as re
 from sympy import NonSquareMatrixError, nsimplify, pprint
-from .utils import Matrix, get_matrix
+from .utils import MATRIX_PATTERN, Matrix, get_matrix
 
 
 def encode(encode_matrix: Matrix | None):
@@ -66,17 +67,17 @@ def decode(encode_matrix: Matrix | None):
         if input("Try again? [Y/n]").lower() == "y":
             return decode(None)
         else:
-            exit(1)
+            return None
     except ValueError:
         print("ERROR: The determinant of the given matrix is 0, thus it cannot be inverted")
         if input("Try again? [Y/n]").lower() == "y":
             return decode(None)
         else:
-            exit(1)
+            return None
     else:
         result = ""
-        for raw_matrix in matrices.split(' '):
-            matrix = get_matrix(raw_matrix)
+        for raw_matrix in re.finditer(MATRIX_PATTERN, matrices):
+            matrix = get_matrix(raw_matrix.group(0))
             if matrix is None:
                 if input("There was an error in a message matrix. Start over? [Y/n] ").lower() == "y":
                     return decode(encode_matrix)
