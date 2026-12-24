@@ -51,7 +51,8 @@ def distance(raw: str, env: dict):
             dist.append(processed)
     result_distance = dist[0].distance(dist[1])
     num_distance = int(N(result_distance)) if float(N(result_distance)).is_integer() else float(N(result_distance))
-    str_distance = f'{str(result_distance)}{f" ({num_distance})" if str(num_distance) != str(result_distance) else ""}'
+    # str_distance = f'{str(result_distance)}{f" ({num_distance})" if str(num_distance) != str(result_distance) else ""}'
+    str_distance = str(result_distance)
     return (str_distance, env)
 
 def sim(raw: str, env: dict):
