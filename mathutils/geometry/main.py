@@ -29,21 +29,22 @@ def main():
             processed, env = process_geometry(valid_raw, env)
         else:
             processed, env = process_geometry(raw, env)
-            if processed is not None:
-                if processed in list(env['vars'].values()):
-                    ind = list(env["vars"].values()).index(processed)
-                    sym = pretty(Symbol(list(env['vars'].keys())[ind]))
-                    if isinstance(processed, (Line3D, VPlane)):
-                        eq = processed.equation()
-                        if isinstance(eq, Expr):
-                            eq = Equality(eq,0)
-                        elif isinstance(eq, Tuple):
-                            eq = tuple(Equality(i,0) for i in eq)
-                        print(f'{sym} ≡ {pretty(eq).replace("(","{").replace(")","}")}')
-                        continue
-                    elif isinstance(processed, Point3D):
-                        print(f'{sym}{processed.coordinates}')
-                        continue
+            if processed is not None and processed in list(env['vars'].values()):
+                ind = list(env["vars"].values()).index(processed)
+                sym = pretty(Symbol(list(env['vars'].keys())[ind]))
+                if isinstance(processed, (Line3D, VPlane)):
+                    eq = processed.equation()
+                    if isinstance(eq, Expr):
+                        eq = Equality(eq,0)
+                    elif isinstance(eq, Tuple):
+                        eq = tuple(Equality(i,0) for i in eq)
+                    print(f'{sym} ≡ {pretty(eq).replace("(","{").replace(")","}")}')
+                    raw = input(">> ").strip()
+                    continue
+                elif isinstance(processed, Point3D):
+                    print(f'{sym}{processed.coordinates}')
+                    raw = input(">> ").strip()
+                    continue
         if processed is not None:
             env['vars']['ans'] = processed
             print(pretty(processed))
