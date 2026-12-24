@@ -1,10 +1,10 @@
 import regex as re
-from sympy import Equality, Expr, Line3D, Point3D, Symbol, Tuple, pretty
+from sympy import Add, Equality, Expr, Integer, Line3D, Mul, Point3D, Rational, Symbol, Tuple, pi, pretty
 from .geometry import VPlane, process_geometry
 from .vector import Vector
 
 def main():
-    env = {"classes": [Vector, VPlane, Line3D, Point3D], "whitelist": [], "vars": {}}
+    env = {"classes": [Vector, VPlane, Line3D, Point3D, Symbol, Mul, Add, Rational, Integer], "whitelist": [], "vars": {'pi': pi}}
     raw = input(">> ").strip()
     while raw != 'q':
         syms_match = re.search(r'syms (\w+( \w+)*)', raw)
