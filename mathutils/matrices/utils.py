@@ -1,4 +1,3 @@
-import warnings
 import regex as re
 from sympy import MutableDenseMatrix, parse_expr, srepr
 from sympy.parsing.sympy_parser import T
@@ -75,12 +74,6 @@ def parse_matrices(raw: str) -> str:
         else:
             parsed = parsed.replace(eye.group(0), srepr(Matrix.eye(dimensions[0])))
     return parsed
-
-def matrix_is_zero(x):
-    result = x.is_zero
-    if result is None:
-        warnings.warn(f"Zero testing of {x} evaluated into None")
-    return result
 
 def decompose_matrix(matrix_list: list[Matrix]) -> list[Matrix]:
     return_list: list[Matrix] = []
