@@ -182,7 +182,7 @@ Cross product works in a similar way, but only wedge (^) is allowed, so to get t
 You can obtain the norm/length of a vector using the regular notation for it `||(1,2,3)||`, or replacing the explicit vector with a variable `||v||`. ~~However, to save you some time, it is also allowed to use the form of absolute value ( `|(1,2,3)|` ) for getting the magnitude of a vector.~~
 
 ### Analytic Geometry
-Math Utils can also work with geometric entities, such as points, lines and planes. To define a point, input the name of the point followed by its coordinates: `P(0,2,1)`
+Math Utils can also work with geometric entities, such as points, lines and planes. To define a point, input the name of the point followed by its coordinates: `P(0,2,1)` **NOTE**: Only uppercase letters are allowed for point names, so `p(0,1,4)` will throw an error.
 
 To define a plane, you must use its implicit equation and the equation must be preceded with a colon `:`. `pi: -2x+y-z=0`
 
