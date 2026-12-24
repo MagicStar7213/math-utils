@@ -16,7 +16,7 @@ def get_op_scope(raw: str, start_index: int, open_char: str = '(', close_char: s
 
 def parse_special_op(pattern: str, raw: str):
     subs: list[tuple[str, str]] = []
-    for call in re.finditer(pattern, raw):
+    for call in re.finditer(pattern+r'(?=\()', raw):
         start_index, end_index = get_op_scope(raw, call.end())
         raw_func = raw[start_index:end_index]
         subs.append((call.group(0)+raw_func, raw_func.removeprefix('(').removesuffix(')')))
