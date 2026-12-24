@@ -1,14 +1,14 @@
-from sympy import Expr, LessThan, Mul, Pow, Rational, factor, nan, gcd, prod
+from sympy import Expr, LessThan, Mul, Pow, Rational, nan, gcd
 from .utils import Matrix
 
 
 def del_zero_lines(matrix: Matrix) -> Matrix:
     new_matrix = matrix.copy()
-    for row in range(matrix.shape[0]):
-        if new_matrix.row(row) == Matrix.zeros(1, new_matrix.shape[1]):
+    for row in range(matrix.shape[0])[::-1]:
+        if matrix.row(row) == Matrix.zeros(1, new_matrix.shape[1]):
             new_matrix.row_del(row)
-    for col in range(matrix.shape[1]):
-        if new_matrix.col(col) == Matrix.zeros(new_matrix.shape[0],1):
+    for col in range(matrix.shape[1])[::-1]:
+        if matrix.col(col) == Matrix.zeros(new_matrix.shape[0],1):
             new_matrix.col_del(col)
     return new_matrix
 
@@ -58,19 +58,7 @@ def del_proportional_lines(matrix: Matrix) -> Matrix:
         new_matrix.col_del(c)
     return new_matrix
 
-def extract_common_factor(matrix: Matrix) -> tuple[Expr,Matrix] | Matrix:
-    new_matrix = matrix.copy()
-    common_factors: list[Expr|Matrix] = []
-    for row in range(matrix.shape[0]):
-        mcd = gcd([x for x in new_matrix.row(row)])
-        if mcd != 1:
-            common_factors.append(mcd)
-            for col in range(matrix.shape[1]):
-                new_matrix[row,col] /= mcd
-    for col in range(matrix.shape[1]):
-        mcd = gcd([x for x in new_matrix.col(col)])
-        if mcd != 1:
-            common_factors.append(mcd)
-            for row in range(matrix.shape[0]):
-                new_matrix[row,col] /= mcd
-    return (factor(prod(common_factors)), new_matrix) if common_factors else matrix
+def extract_common_factor(matrix: Matrix) -> tuple[Expr,Matrix]:
+    common_factor = gcd(matrix.flat())
+    new_matrix = (1/common_factor) * matrix
+    return (common_factor, new_matrix)
