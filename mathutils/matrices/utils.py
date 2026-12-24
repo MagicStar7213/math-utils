@@ -22,6 +22,7 @@ ADJ_PATTERN = rf"adj {OPERATION_PATTERN}"
 DET_PATTERN = rf"((\|)|(det ))((\()|)({MATRIX_PATTERN}|[^()]+)(?(5)\)|)(?(2)\|)"
 
 def get_matrix(raw: str) -> Matrix | None:
+    # TODO: Substitute variable names with actual sympy matrices
     raw_matrix = re.search(MATRIX_PATTERN, re.sub(r"\s{2,}", " ", raw))
     if raw_matrix:
         try:
@@ -43,7 +44,7 @@ def get_matrix(raw: str) -> Matrix | None:
 SPECIAL_OPS = [('adj', Matrix.cofactor_matrix), ('det', Matrix.det), ('tr', Matrix.trace), ('diag', Matrix.diagonalize), ('autoval', Matrix.eigenvals), ('svd', Matrix.singular_value_decomposition), ('singval', Matrix.singular_values)]
 
 def parse_matrices(raw: str) -> str:
-    parsed = raw
+    parsed = raw[:]
     for op in SPECIAL_OPS:
         for orig, evaluatable in parse_special_op(op[0], parsed):
             matrix = parse_matrices(evaluatable)
