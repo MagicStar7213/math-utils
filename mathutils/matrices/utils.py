@@ -15,8 +15,8 @@ class Matrix(MutableDenseMatrix):
         return self.LUdecomposition()[1]
 
 MATRIX_PATTERN = r"(\d+(x\d+)?)(\((([^()]|(?3))+)\))"
-ZEROS_PATTERN = r"O(\d+(x\d+)?)"
-EYE_PATTERN = r"I(\d+(x\d+)?)"
+ZEROS_PATTERN = r"(?<=(?:[^A-Za-z0-9_]|^))O(\d+(x\d+)?)"
+EYE_PATTERN = r"(?<=(?:[^A-Za-z0-9_]|^))I(\d+(x\d+)?)"
 OPERATION_PATTERN = rf"((\()|)({MATRIX_PATTERN}|[^()]+)(?(2)\)|)"
 ADJ_PATTERN = rf"adj {OPERATION_PATTERN}"
 DET_PATTERN = rf"((\|)|(det ))((\()|)({MATRIX_PATTERN}|[^()]+)(?(5)\)|)(?(2)\|)"
