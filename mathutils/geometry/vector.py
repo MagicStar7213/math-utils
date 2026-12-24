@@ -50,7 +50,7 @@ class Vector(Matrix):
 
     def angle_between(self, v: 'Vector'):
         """Returns the angle between the vector and another one, v"""
-        return acos((self.dot(v))/Mul(self.norm(),v.norm()))
+        return acos((self*v)/Mul(self.norm(),v.norm()))
 
     def to_matrix(self):
         return Matrix(len(self.components), 1, list(self.components))
