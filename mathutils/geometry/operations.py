@@ -76,7 +76,7 @@ def planos(p1: Plane, p2: Plane, p3: Plane | None = None):
                 if rgA == 1:
                     return 'coincidentes'
                 elif rgA == 2:
-                    concurrencies = [p1.are_concurrent(p2),p1.are_concurrent(p3),p2.are_concurrent(p3)]
+                    concurrencies = [p1.is_coplanar(p2),p1.is_coplanar(p3),p2.is_coplanar(p3)]
                     if any(concurrencies):
                         return '2 coincidentes y uno secante'
                     else:
@@ -85,7 +85,7 @@ def planos(p1: Plane, p2: Plane, p3: Plane | None = None):
                     return 'todos secantes en un punto (S.C.D)'
             else:
                 if rgA == 1 and rgAB == 2:
-                    concurrencies = [p1.are_concurrent(p2),p1.are_concurrent(p3),p2.are_concurrent(p3)]
+                    concurrencies = [p1.is_coplanar(p2),p1.is_coplanar(p3),p2.is_coplanar(p3)]
                     if any(concurrencies):
                         return '2 coincidentes y uno paralelo'
                     else:
