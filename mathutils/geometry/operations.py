@@ -1,4 +1,4 @@
-from sympy import Eq, Line3D, Plane, Point3D, srepr
+from sympy import Line3D, Plane, Point3D, Symbol, srepr, solve
 from mathutils.matrices.rank import rank
 from mathutils.matrices.utils import Matrix
 from .vector import Vector
@@ -68,7 +68,8 @@ def planos(p1: Plane, p2: Plane, p3: Plane | None = None):
             return 'secantes'
     else:
         A = Matrix([list(p.normal_vector) for p in [p1,p2,p3]]) # type: ignore
-        AB = Matrix([list(p.normal_vector)] + [Eq(p.equation(),0).simplify().rhs] for p in [p1,p2,p3]) # type: ignore
+        D = [solve(p.normal_vector[0]*p.p1.x + p.normal_vector[1]*p.p1.y + p.normal_vector[2]*p.p1.z + Symbol('D'))[0] for p in [p1,p2,p3]] # type: ignore
+        AB = A.col_insert(-1, Matrix(A.shape[0],1,D))
         rgA = rank(A)
         rgAB = rank(AB)
         if isinstance(rgA, int) and isinstance(rgAB, int):
