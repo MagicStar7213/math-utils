@@ -5,7 +5,6 @@ from sympy.parsing.sympy_parser import T
 
 from mathutils.parser import safe_eval
 from .codec import Main
-from .determinants import del_proportional_lines, del_zero_lines
 from .rank import print_rank, rank
 from .utils import SPECIAL_OPS, Matrix, parse_matrices
 
@@ -50,9 +49,8 @@ def matrices():
             parsed = raw.replace('diag ', 'diag(')+')'
             env = print_result(parsed, env)
         elif rg_match is not None:
-            A = parse_matrices(raw.removeprefix(rg_match.group(0)))
+            A, env = safe_eval(parse_matrices(raw.removeprefix(rg_match.group(0))), env)
             if A is not None:
-                A = del_proportional_lines(del_zero_lines(parse_expr(A)))
                 try:
                     ranks = rank(A)
                     print_rank(ranks)
