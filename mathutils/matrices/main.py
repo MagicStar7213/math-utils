@@ -60,10 +60,13 @@ def matrices():
                     print("ERROR: Mismatched dimensions.")
         elif re.match(r"solve \S+", raw):
             clean = raw.removeprefix('solve ')
-            systems = [parse_expr(x, transformations=T[1:5]+T[6]+T[8]+T[7]+T[9:]) for x in clean.split(',')]
-            parsed = pretty(solve(systems))
-            result = parsed.strip('{').strip('}').replace(', ', '\n')
-            print(f'Soluciones:\n{result}')
+            try:
+                systems = [parse_expr(x, transformations=T[1:5]+T[6]+T[8]+T[7]+T[9:]) for x in clean.split(',')]
+                parsed = pretty(solve(systems))
+                result = parsed.strip('{').strip('}').replace(', ', '\n')
+                print(f'Soluciones:\n{result}')
+            except Exception as e:
+                print('ERROR:', e)
         else:
             env = print_result(raw, env)
         raw = input(">> ").strip()
