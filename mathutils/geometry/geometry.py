@@ -180,6 +180,8 @@ def process_geometry(raw: str, env: dict):
             for op in SPECIAL_OPS:
                 for orig, evaluatable in parse_special_op(op[0], code):
                     parsed, env = op[1](evaluatable, env)
+                    if op[0] == 'relpos': # Añadir longitud con formato bonito
+                        return parsed, env
                     if parsed is not None:
                         code = code.replace(orig, parsed)
 
