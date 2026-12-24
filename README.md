@@ -43,7 +43,7 @@ Matrices should be introduced in a special way. First, the dimensions must be in
 - For *multiplication*, use A<b> * </b>B
 - For *powers* ( A<sup>n</sup> ), use A<b>**</b>n or A^n
 - For *determinants*, use either |A| or **det** A (*)
-- For *ranks*, use either **rg** A | **rango** A | **rank** A
+- For *ranks*, use either **rg** A | **rang** A
 - For *adjugates*, use **adj** A (*)
 - For *traces*, use **tr** A (*)
 - For *diagonalization*, use **diag** A (*)
