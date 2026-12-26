@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "math-utils"
-version = "0.4b1"
+version = "0.4b2"
 description = "A CLI tool for using math operations"
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -41,6 +41,4 @@ math-utils = "mathutils.main:main"
 packages = ["mathutils", "mathutils.matrices", "mathutils.geometry"]
 
 [dependency-groups]
-dev = [
-    "pytest>=8.4.2",
-]
+dev = [ "pytest>=8.4.2" ]

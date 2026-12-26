@@ -35,6 +35,8 @@ ALLOWED_FUNCTIONS = {
     "min": min,
     "deg": sympy.deg,
     "rad": sympy.rad,
+    "ln": sympy.ln,
+    'log': sympy.log
 }
 
 class SafeEval(ast.NodeTransformer):

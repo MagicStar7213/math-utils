@@ -1,6 +1,6 @@
 import regex as re
 
-from sympy import Add, Integer, Mul, Rational, Symbol, parse_expr, pi, pprint, pretty, solve
+from sympy import E, Add, Integer, Mul, Rational, Symbol, parse_expr, pi, pprint, pretty, solve
 from sympy.parsing.sympy_parser import T
 
 from mathutils.parser import safe_eval
@@ -22,7 +22,7 @@ def print_result(raw: str, env: dict):
     return env
 
 def matrices():
-    env = {"classes": [Matrix, Symbol, Mul, Add, Rational, Integer], "vars": {'pi': pi}, "whitelist": [op[1].__name__ for op in SPECIAL_OPS], 'attrs': ['L', 'U']}
+    env = {"classes": [Matrix, Symbol, Mul, Add, Rational, Integer], "vars": {'pi': pi, 'e': E}, "whitelist": [op[1].__name__ for op in SPECIAL_OPS], 'attrs': ['L', 'U']}
     raw = input(">> ").strip()
     while raw != 'q':
         rg_match = re.search(r"(rg|rang) ", raw)
