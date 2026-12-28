@@ -26,6 +26,7 @@ OPS = [
 ALLOWED_FUNCTIONS = {
     "sqrt": sympy.sqrt,
     "sin": sympy.sin,
+    "sen": sympy.sin,
     "cos": sympy.cos,
     "tan": sympy.tan,
     "asin": sympy.asin,
