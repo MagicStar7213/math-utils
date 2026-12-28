@@ -198,4 +198,7 @@ def process_geometry(raw: str, env: dict):
     except NameError as e:
         print(f'Name error: {e}')
         return None, env
+    except ZeroDivisionError:
+        print('Error: No se puede dividir entre 0')
+        return None, env
     return processed, env

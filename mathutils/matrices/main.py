@@ -13,7 +13,7 @@ def print_result(raw: str, env: dict):
     processed = parse_matrices(raw).replace("^","**")
     try:
         result, env = safe_eval(processed, env)
-    except (ValueError, NameError, TypeError, SyntaxError) as e:
+    except (ValueError, NameError, TypeError, SyntaxError, ZeroDivisionError) as e:
         print(f"ERROR: {e}")
     else:
         if result is not None:
